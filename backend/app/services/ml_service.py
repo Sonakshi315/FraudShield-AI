@@ -62,9 +62,11 @@ class MLService:
                 self.load_error = None
                 return True
             except Exception as exc:
-                self.load_error = str(exc)
-                self.loaded = False
-                return False
+                  import traceback
+                  traceback.print_exc()
+                  self.load_error = str(exc)
+                  self.loaded = False
+                  return False
 
     @property
     def model_name(self) -> str:
